@@ -957,11 +957,8 @@ button.bottom-top-button:hover {
 /*======================================================================
   Midnight Graphite + Teal: immersive layer
 ======================================================================*/
-body.dark-mode { --mx: 70%; --my: 20%; }
-
-/* network grid + cursor spotlight, fixed behind everything */
-body.dark-mode::before,
-body.dark-mode::after {
+/* network grid, fixed behind everything */
+body.dark-mode::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -976,9 +973,6 @@ body.dark-mode::before {
     opacity: 0.4;
     -webkit-mask-image: radial-gradient(70% 60% at 60% 20%, #000, transparent);
     mask-image: radial-gradient(70% 60% at 60% 20%, #000, transparent);
-}
-body.dark-mode::after {
-    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(45, 212, 191, 0.10), transparent 60%);
 }
 .site-containe { position: relative; z-index: 1; }
 
@@ -1017,7 +1011,7 @@ header {
     100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
 }
 
-/* cards: light follows the pointer */
+/* cards: hover lift */
 .project-card,
 .cert-grid > *,
 .contact-sec-box,
@@ -1026,20 +1020,6 @@ header {
     overflow: hidden;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.project-card::after,
-.contact-sec-box::after,
-.edu-grid .education::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: radial-gradient(280px circle at var(--cx, 50%) var(--cy, 0%), rgba(45, 212, 191, 0.14), transparent 60%);
-}
-.project-card:hover::after,
-.contact-sec-box:hover::after,
-.edu-grid .education:hover::after { opacity: 1; }
 .project-card:hover,
 .contact-sec-box:hover {
     transform: translateY(-4px);
@@ -1057,8 +1037,4 @@ header {
 
 @media (prefers-reduced-motion: reduce) {
     .status-dot { animation: none; }
-    body.dark-mode::after { display: none; }
-}
-@media (hover: none) {
-    body.dark-mode::after { display: none; }
 }
